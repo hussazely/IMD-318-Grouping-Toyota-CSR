@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toyota Malaysia CSR - Image Gallery</title>
+    <style>
+        /* Keeping the exact same style so the pages match perfectly */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9; /* Soft light grey that is easy on the eyes */
+            color: #333333; /* Dark charcoal text for comfortable reading */
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 3px solid #cc0000; /* Toyota Red line */
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #cc0000;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            color: #666666;
+            font-size: 14px;
+        }
+
+        nav {
+            background-color: #333333;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Highlights the current page in red */
+        nav a:hover, nav a.active {
+            background-color: #cc0000;
+            transition: 0.3s;
+        }
+
+        .hero-section {
+            background-color: #eef2f5;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* --- SLIDESHOW BOX STYLE --- */
+        .slideshow-container {
+            position: relative;
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        /* Hide the images by default using CSS */
+        .mySlides {
+            display: none;
+        }
+
+        /* Make sure the pictures fit nicely and don't blow up the screen */
+        .mySlides img {
+            width: 100%;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Caption Text beneath the picture */
+        .caption-text {
+            color: #333333;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px 0 5px 0;
+        }
+
+        /* Style for the Prev and Next buttons */
+        .button-container {
+            margin-top: 15px;
+        }
+
+        .slider-btn {
+            cursor: pointer;
+            background-color: #333333;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin: 0 10px;
+            transition: 0.2s;
+        }
+
+        .slider-btn:hover {
+            background-color: #cc0000; /* Turns Toyota Red when hovered */
+        }
+
+        footer {
+            background-color: #333333;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 50px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TOYOTA MALAYSIA</h1>
+        <p>Moving Forward for Communities & Our Environment</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="environment.html">Environment</a>
+        <a href="community.html">Community & Safety</a>
+        <a href="gallery.html" class="active">Gallery</a>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <h2>CSR Activity Gallery</h2>
+            <p>Take a look at our teams and volunteers in action across Malaysia.</p>
+        </section>
+
+        <section class="main-container">
+            
+            <div class="slideshow-container">
+
+                <div class="mySlides">
+   		 	<img src="greenshootinitiative.jpg" alt="Toyota Eco Youth">
+    			<div class="caption-text">Students joining the Toyota Eco Youth</div>
+		</div>
+
+                <div class="mySlides">
+   		 	<img src="floodrelief.jpeg" alt="Toyota Eco Youth">
+    			<div class="caption-text">Volunteers Team of Flood Relief</div>
+		</div>
+
+                <div class="mySlides">
+   		 	<img src="umwt.jpeg" alt="Toyota Eco Youth">
+    			<div class="caption-text">Post-Flood Aid by the Crown Prince of Selangor</div>
+		</div>
+
+                <div class="mySlides">
+   		 	<img src="mangroveplanting.jpg" alt="Toyota Eco Youth">
+    			<div class="caption-text">Mangrove Planting Program</div>
+		</div>
+
+                <div class="button-container">
+                    <button class="slider-btn" onclick="changeSlide(-1)">&larr; Previous</button>
+                    <button class="slider-btn" onclick="changeSlide(1)">Next &rarr;</button>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+<footer>
+        Copyright; Group 2, 2026 Last Update: July 2026 | Best Viewed: Google Chrome | Best Display: Any with max-width: 600px</p>
+    </footer>
+
+    <script>
+        // Start at the first picture
+        let currentSlideIndex = 1;
+        showSlide(currentSlideIndex);
+
+        // When you click Next or Previous, change the slide number
+        function changeSlide(direction) {
+            showSlide(currentSlideIndex += direction);
+        }
+
+        // This function handles showing the correct picture and hiding the rest
+        function showSlide(number) {
+            let slides = document.getElementsByClassName("mySlides");
+            
+            // If you click Next on the last picture, loop back to the first picture
+            if (number > slides.length) { currentSlideIndex = 1; }
+            
+            // If you click Previous on the first picture, loop to the very last picture
+            if (number < 1) { currentSlideIndex = slides.length; }
+            
+            // Hide all the pictures first
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            
+            // Show only the one correct picture
+            slides[currentSlideIndex - 1].style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
